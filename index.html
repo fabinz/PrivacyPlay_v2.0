@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Differential Privacy Scrollytelling Lab</title>
+    <meta
+      name="description"
+      content="A scrollytelling introduction to Differential Privacy, Local Differential Privacy, and Randomized Response for middle-school learners."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Sora:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-scene="step-1">
+    <div class="page-glow page-glow--one" aria-hidden="true"></div>
+    <div class="page-glow page-glow--two" aria-hidden="true"></div>
+
+    <header class="hero">
+      <div class="hero__grid">
+        <div class="hero__text">
+          <p class="hero__eyebrow">Privacy Seminar</p>
+          <h1>How can I share a secret privately?</h1>
+          <!-- <p class="hero__lede">
+            Local Differential Privacy.
+          </p>
+          <p class="hero__scroll">Scroll for the story.</p> -->
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__coinfield" aria-hidden="true"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="story-layout">
+      <aside class="story-rail" aria-label="Story progress">
+        <div class="story-rail__progress">
+          <span class="story-rail__track"></span>
+          <span class="story-rail__fill" id="story-progress"></span>
+        </div>
+        <ol class="story-rail__chapters">
+          <li class="story-rail__item is-active" data-step-ref="step-1">
+            <button class="story-rail__button" type="button" data-step-ref="step-1" aria-current="step" aria-label="Chapter 1: Intro">
+              <span>01</span>
+              <small>
+                <span class="story-rail__label-full" aria-hidden="true">Intro</span>
+                <span class="story-rail__label-short" aria-hidden="true">Intro</span>
+              </small>
+            </button>
+          </li>
+          <li class="story-rail__item" data-step-ref="step-example">
+            <button class="story-rail__button" type="button" data-step-ref="step-example" aria-label="Chapter 2: Example">
+              <span>02</span>
+              <small>
+                <span class="story-rail__label-full" aria-hidden="true">Example</span>
+                <span class="story-rail__label-short" aria-hidden="true">Ex</span>
+              </small>
+            </button>
+          </li>
+          <li class="story-rail__item" data-step-ref="step-2">
+            <button class="story-rail__button" type="button" data-step-ref="step-2" aria-label="Chapter 3: Randomized response">
+              <span>03</span>
+              <small>
+                <span class="story-rail__label-full" aria-hidden="true">Randomized response</span>
+                <span class="story-rail__label-short" aria-hidden="true">RR</span>
+              </small>
+            </button>
+          </li>
+          <li class="story-rail__item" data-step-ref="step-3">
+            <button class="story-rail__button" type="button" data-step-ref="step-3" aria-label="Chapter 4: Tune the coin">
+              <span>04</span>
+              <small>
+                <span class="story-rail__label-full" aria-hidden="true">Tune the coin</span>
+                <span class="story-rail__label-short" aria-hidden="true">Coin</span>
+              </small>
+            </button>
+          </li>
+          <li class="story-rail__item" data-step-ref="step-4">
+            <button class="story-rail__button" type="button" data-step-ref="step-4" aria-label="Chapter 5: Watch the flow">
+              <span>05</span>
+              <small>
+                <span class="story-rail__label-full" aria-hidden="true">Watch the flow</span>
+                <span class="story-rail__label-short" aria-hidden="true">Flow</span>
+              </small>
+            </button>
+          </li>
+          <li class="story-rail__item" data-step-ref="step-eps-setup">
+            <button class="story-rail__button" type="button" data-step-ref="step-eps-setup" aria-label="Chapter 6: Meet Epsilon">
+              <span>06</span>
+              <small>
+                <span class="story-rail__label-full" aria-hidden="true">Meet &epsilon;</span>
+                <span class="story-rail__label-short" aria-hidden="true">&epsilon;</span>
+              </small>
+            </button>
+          </li>
+          <li class="story-rail__item" data-step-ref="step-eps-live">
+            <button class="story-rail__button" type="button" data-step-ref="step-eps-live" aria-label="Chapter 7: Tune Epsilon">
+              <span>07</span>
+              <small>
+                <span class="story-rail__label-full" aria-hidden="true">Tune &epsilon;</span>
+                <span class="story-rail__label-short" aria-hidden="true">Tune</span>
+              </small>
+            </button>
+          </li>
+          <li class="story-rail__item" data-step-ref="step-5a">
+            <button class="story-rail__button" type="button" data-step-ref="step-5a" aria-label="Chapter 8: RAPPOR">
+              <span>08</span>
+              <small>
+                <span class="story-rail__label-full" aria-hidden="true">RAPPOR</span>
+                <span class="story-rail__label-short" aria-hidden="true">RAP</span>
+              </small>
+            </button>
+          </li>
+          <li class="story-rail__item" data-step-ref="step-5b">
+            <button class="story-rail__button" type="button" data-step-ref="step-5b" aria-label="Chapter 9: Apple trends">
+              <span>09</span>
+              <small>
+                <span class="story-rail__label-full" aria-hidden="true">Apple trends</span>
+                <span class="story-rail__label-short" aria-hidden="true">Apple</span>
+              </small>
+            </button>
+          </li>
+          <li class="story-rail__item" data-step-ref="step-5c">
+            <button class="story-rail__button" type="button" data-step-ref="step-5c" aria-label="Chapter 10: PrivacyGo">
+              <span>10</span>
+              <small>
+                <span class="story-rail__label-full" aria-hidden="true">PrivacyGo</span>
+                <span class="story-rail__label-short" aria-hidden="true">PGo</span>
+              </small>
+            </button>
+          </li>
+        </ol>
+      </aside>
+
+      <section class="scrolly-text" aria-label="Differential Privacy story">
+        <article class="step step--beat is-active" id="step-1" data-step="step-1" data-scene-ref="scene-definition" data-rail-ref="step-1">
+          <div class="step__inner">
+            <p class="step__eyebrow">Differential Privacy</p>
+            <h2>What is it?</h2>
+            <p class="step__lead">
+              Differential privacy is a data privacy method that allows data to
+              be shared without revealing unique information about any one
+              individual.<sup
+                ><a class="footnote-ref" href="#ref-dp-def">[1]</a></sup
+              >
+            </p>
+          </div>
+        </article>
+
+        <article class="step step--beat" id="step-1b" data-step="step-1b" data-scene-ref="scene-definition" data-rail-ref="step-1">
+          <div class="step__inner">
+            <p class="step__eyebrow">Differential Privacy</p>
+            <h2>Who uses it?</h2>
+            <p class="step__lead">
+              Governments, tech companies, and researchers use it. But anyone
+              with an interest in privacy can use it.
+            </p>
+          </div>
+        </article>
+
+        <article class="step" id="step-example" data-step="step-example" data-scene-ref="step-example" data-rail-ref="step-example">
+          <div class="step__inner">
+            <p class="step__eyebrow">Example</p>
+            <h2>My teacher asks the class to name our pet gerbil.</h2>
+            <p class="step__lead">
+              Our teacher give us the following choices and asks everyone to vote for the name of our
+              <button class="example-reset is-selected" data-example-style="neutral" type="button">
+                pet gerbil
+              </button>
+              .
+            </p>
+            <ul class="step-list step-vote-list">
+              <li>
+                <button class="vote-option" data-example-style="skibidi" type="button">
+                  Rizz Rodent
+                </button>
+              </li>
+              <li>
+                <button
+                  class="vote-option"
+                  data-example-style="rizz"
+                  type="button"
+                >
+                  6-7 Squeaker
+                </button>
+              </li>
+              <li>
+                <button class="vote-option" data-example-style="carl" type="button">
+                  Carl
+                </button>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="step step--beat" id="step-example-vote" data-step="step-example-vote" data-scene-ref="scene-example-voting" data-rail-ref="step-example">
+          <div class="step__inner">
+            <p class="step__eyebrow">Example</p>
+            <h2>Everyone likes 6-7 Squeaker and Rizz Rodent.</h2>
+            <p class="step__lead">But I secretly like the name Carl.</p>
+          </div>
+        </article>
+
+        <article class="step step--beat" id="step-example-results" data-step="step-example-results" data-scene-ref="scene-example-results" data-rail-ref="step-example">
+          <div class="step__inner">
+            <p class="step__eyebrow">Example</p>
+            <h2>The vote.</h2>
+            <p class="step__lead">Carl lost 😢</p>
+          </div>
+        </article>
+
+        <article class="step step--beat" id="step-example-privacy" data-step="step-example-privacy" data-scene-ref="scene-example-privacy" data-rail-ref="step-example">
+          <div class="step__inner">
+            <p class="step__eyebrow">Example</p>
+            <h2>Insecure about the vote; confident in my privacy.</h2>
+            <p class="step__lead">
+              Although we voted, I feel secure in my less popular feelings about the name Carl because we used local differential privacy.
+            </p>
+          </div>
+        </article>
+
+        <article class="step step--beat" id="step-example-flow" data-step="step-example-flow" data-scene-ref="scene-example-flow" data-rail-ref="step-example">
+          <div class="step__inner">
+            <p class="step__eyebrow">Example</p>
+            <h2>I didn't even vote for Carl.</h2>
+          </div>
+        </article>
+
+        <article class="step step--beat" id="step-1c" data-step="step-1c" data-scene-ref="scene-compare" data-rail-ref="step-example">
+          <div class="step__inner">
+            <p class="step__eyebrow">Test</p>
+            <h2>Compare two nearly identical class lists.</h2>
+            <p class="step__lead">
+              On the right, only one student changes.
+            </p>
+            <p>
+              Everything else stays the same.
+            </p>
+          </div>
+        </article>
+
+        <article class="step step--beat" id="step-1d" data-step="step-1d" data-scene-ref="scene-compare" data-rail-ref="step-example">
+          <div class="step__inner">
+            <p class="step__eyebrow">Takeaway</p>
+            <h2>The crowd pattern stays. The person fades.</h2>
+            <p class="step__lead">
+              Both releases tell almost the same class story.
+            </p>
+            <p>
+              That is the intuition behind differential privacy.
+            </p>
+          </div>
+        </article>
+
+        <article class="step" id="step-2" data-step="step-2" data-scene-ref="step-2" data-rail-ref="step-2">
+          <div class="step__inner">
+            <p class="step__eyebrow">Mechanism</p>
+            <h2>Randomized response adds noise before the answer leaves you.</h2>
+            <p class="step__lead">
+              Sensitive surveys have an evasive-answer problem, so each student
+              flips coins locally before replying
+              <a class="footnote-ref" href="#ref-dp-def">[1]</a>.
+            </p>
+            <p>
+              First: maybe tell the truth. Otherwise: take a random route.
+            </p>
+            <p class="step__note">
+              The survey collector sees a noisy answer, not the private one.
+            </p>
+          </div>
+        </article>
+
+        <article class="step" id="step-3" data-step="step-3">
+          <div class="step__inner">
+            <p class="step__eyebrow">Chapter 4</p>
+            <h2>The protective part is a coin.</h2>
+            <p class="step__lead">
+              Heads means tell the truth. Tails means answer randomly.
+            </p>
+            <blockquote class="step__pullquote">
+              A little randomness creates a lot of privacy.
+            </blockquote>
+            <p>
+              Click the coin on the right to flip it. Then answer the question based on the result &mdash; your real preference stays private.
+            </p>
+          </div>
+        </article>
+
+        <article class="step" id="step-4" data-step="step-4">
+          <div class="step__inner">
+            <p class="step__eyebrow">Chapter 5</p>
+            <h2>Now look at what the class really thinks.</h2>
+            <p class="step__lead">
+              Even with scrambled answers, we can still learn the true crowd pattern.
+            </p>
+            <p>
+              Below are real aggregated results collected using randomized response &mdash; so no one person&rsquo;s vote is exposed.
+            </p>
+            <p class="step__note">
+              The math &ldquo;corrects&rdquo; for the coin noise to estimate the true rate. No individual answer is ever revealed.
+            </p>
+          </div>
+        </article>
+
+        <!-- ── Chapter 6: Meet ε ─────────────── -->
+        <article class="step" id="step-eps-setup" data-step="step-eps-setup">
+          <div class="step__inner">
+            <p class="step__eyebrow">Chapter 6</p>
+            <h2>Now meet the knob behind the noise.</h2>
+            <p class="step__lead">
+              Remember our gerbil vote? Imagine it wasn&rsquo;t 27 students &mdash; it was
+              <strong>1 million people</strong> casting a secret vote for Carl.
+            </p>
+            <p>
+              In a perfect world, the true count would be stored exactly. But the moment
+              you publish it, anyone can cross-reference it to identify individuals.
+            </p>
+            <p>
+              Differential Privacy solves this with a single parameter called
+              <strong>epsilon (&epsilon;)</strong> &mdash; the &ldquo;privacy knob.&rdquo;
+              The right panel shows the true dataset before any noise is applied.
+            </p>
+            <p class="step__note">
+              Small &epsilon; &rarr; more noise &rarr; stronger privacy.<br>
+              Large &epsilon; &rarr; less noise &rarr; more accurate, but more exposed.
+            </p>
+          </div>
+        </article>
+
+        <!-- ── Chapter 7: Tune ε ─────────────── -->
+        <article class="step" id="step-eps-live" data-step="step-eps-live">
+          <div class="step__inner">
+            <p class="step__eyebrow">Chapter 7</p>
+            <h2>Drag the knob. Watch privacy happen.</h2>
+            <p class="step__lead">
+              Move the &epsilon; slider. The chart updates live &mdash; you see exactly what
+              the world would see after DP noise is applied to the 1 million votes.
+            </p>
+            <p>
+              At low &epsilon; (0.1), the bars jump wildly. At high &epsilon; (5.0),
+              they barely change from the truth. Carl&rsquo;s real count is always
+              hidden inside the noise.
+            </p>
+            <blockquote class="step__pullquote">
+              The crowd pattern survives.<br>No individual is exposed.
+            </blockquote>
+            <p>
+              This is the same guarantee Apple, Google, and the US Census rely on &mdash;
+              just with a much fancier implementation.
+            </p>
+          </div>
+        </article>
+
+        <article class="step" id="step-5a" data-step="step-5a">
+          <div class="step__inner">
+            <p class="step__eyebrow">Chapter 8</p>
+            <h2>Google’s RAPPOR used the same big idea.</h2>
+            <p class="step__lead">
+              Real systems do not use a literal coin, but they do scramble first.
+            </p>
+            <p>
+              Google’s RAPPOR helped Chrome collect certain kinds of statistics
+              while protecting individuals with privacy math
+              <a class="footnote-ref" href="#ref-rappor">[2]</a>.
+            </p>
+            <p>
+              Device first. Randomized report next. Crowd insight at the end.
+            </p>
+          </div>
+        </article>
+
+        <article class="step" id="step-5b" data-step="step-5b">
+          <div class="step__inner">
+            <p class="step__eyebrow">Chapter 9</p>
+            <h2>Apple talks about private trend learning.</h2>
+            <p class="step__lead">
+              A system can learn what is common without reading one full message.
+            </p>
+            <p>
+              Apple has described using Differential Privacy to learn trends
+              like popular emoji and useful keyboard suggestions
+              <a class="footnote-ref" href="#ref-apple-dp">[3]</a>
+              <a class="footnote-ref" href="#ref-apple-ml">[4]</a>.
+            </p>
+            <p>
+              Private contribution in, trend signal out.
+            </p>
+          </div>
+        </article>
+
+        <article class="step" id="step-5c" data-step="step-5c">
+          <div class="step__inner">
+            <p class="step__eyebrow">Chapter 10</p>
+            <h2>PrivacyGo applies this thinking to measurement.</h2>
+            <p class="step__lead">
+              Measurement is useful, but it should not expose who saw what.
+            </p>
+            <p>
+              TikTok has published tools and research around PrivacyGo, which
+              uses privacy-enhancing technologies and includes differential
+              privacy ideas to protect people while still letting advertisers
+              see useful results
+              <a class="footnote-ref" href="#ref-privacygo">[5]</a>
+              <a class="footnote-ref" href="#ref-privacygo-paper">[6]</a>.
+            </p>
+            <blockquote class="step__pullquote">
+              Protected computation in the middle, aggregate insight at the end.
+            </blockquote>
+          </div>
+        </article>
+      </section>
+
+      <aside class="viz-column" aria-label="Interactive visualization">
+        <div class="viz-shell">
+          <div class="viz-shell__wash" aria-hidden="true"></div>
+
+          <div class="viz-shell__header">
+            <div class="viz-shell__meta">
+              <p class="viz-shell__kicker" id="scene-kicker">Chapter 1</p>
+              <div class="viz-shell__count">
+                <span id="scene-count">01</span>
+                <span>/10</span>
+              </div>
+            </div>
+            <h2 id="scene-title">Differential privacy keeps one person from standing out</h2>
+            <p class="viz-shell__subtitle" id="scene-subtitle">
+              Change one person, and the released story should change only a little.
+            </p>
+          </div>
+
+          <section class="control-panel" aria-label="Visualization controls">
+            <div class="control-group is-hidden" id="truth-control-group">
+              <label class="control-label" for="truth-slider"
+                >Coin Bias (Probability of Truth)</label
+              >
+              <div class="control-inline">
+                <input
+                  aria-label="Coin Bias Probability of Truth"
+                  id="truth-slider"
+                  max="1"
+                  min="0"
+                  step="0.01"
+                  type="range"
+                  value="0.5"
+                />
+                <output id="truth-output" for="truth-slider">0.50</output>
+              </div>
+              <p class="control-helper" id="truth-helper">
+                p = 0.50 → 50% truth, 50% random.
+              </p>
+            </div>
+
+            <div class="control-group is-hidden" id="participants-control-group">
+              <label class="control-label" for="participants-input"
+                >Number of Participants</label
+              >
+              <input
+                aria-label="Number of participants"
+                id="participants-input"
+                inputmode="numeric"
+                max="5000"
+                min="1"
+                step="1"
+                type="number"
+                value="1000"
+              />
+              <p class="control-helper" id="participant-status">
+                The simulation starts with 1,000 participants.
+              </p>
+            </div>
+
+            <details class="teacher-panel" hidden id="teacher-panel">
+              <summary>Teacher Panel</summary>
+              <div class="teacher-panel__body">
+                <div class="teacher-panel__row">
+                  <button id="toggle-math-button" type="button">
+                    Show Math
+                  </button>
+                  <button id="pause-button" type="button">Pause</button>
+                </div>
+
+                <label class="control-label" for="true-rate-slider"
+                  >True YES rate</label
+                >
+                <div class="control-inline">
+                  <input
+                    aria-label="True yes rate"
+                    id="true-rate-slider"
+                    max="1"
+                    min="0.05"
+                    step="0.01"
+                    type="range"
+                    value="0.3"
+                  />
+                  <output id="true-rate-output" for="true-rate-slider"
+                    >30%</output
+                  >
+                </div>
+
+                <div class="preset-buttons" role="group" aria-label="Rate presets">
+                  <button data-preset="0.3" type="button">Student default 30/70</button>
+                  <button data-preset="0.7" type="button">Test preset 70/30</button>
+                </div>
+
+                <label class="control-label" for="slow-motion-slider"
+                  >Slow motion</label
+                >
+                <div class="control-inline">
+                  <input
+                    aria-label="Slow motion"
+                    id="slow-motion-slider"
+                    max="1"
+                    min="0.2"
+                    step="0.05"
+                    type="range"
+                    value="1"
+                  />
+                  <output id="slow-motion-output" for="slow-motion-slider"
+                    >100%</output
+                  >
+                </div>
+
+                <div class="math-panel is-hidden" id="math-panel">
+                  <p class="math-panel__title">Teacher note</p>
+                  <p class="math-panel__formula" id="math-formula-text">
+                    θ = (r - 0.5 × (1 - p)) / p
+                  </p>
+                  <p class="math-panel__detail" id="math-summary">
+                    Waiting for enough public answers to estimate the true YES
+                    rate.
+                  </p>
+                </div>
+
+                <div aria-live="polite" class="teacher-checks" id="teacher-checks"></div>
+              </div>
+            </details>
+          </section>
+
+          <!-- Interactive coin panel (Chapter 4) -->
+          <div class="coin-panel is-hidden" id="coin-interactive-panel">
+
+            <!-- Question card -->
+            <div class="cp-question">
+              <span class="cp-question__tag">🎯 Survey Question</span>
+              <p class="cp-question__text">&ldquo;Did you vote for the name <strong>Carl</strong>?&rdquo;</p>
+            </div>
+
+            <!-- Rules -->
+            <div class="cp-rules">
+              <span class="cp-rule cp-rule--heads">🎯 Heads = Tell the truth</span>
+              <span class="cp-rule-sep">|</span>
+              <span class="cp-rule cp-rule--tails">🔄 Tails = Flip again! Then click Yes/No randomly</span>
+            </div>
+
+            <!-- STATE: idle — show coin ready to flip -->
+            <div class="cp-state" id="cp-state-idle">
+              <div class="cp-coin-wrap">
+                <div class="cp-coin" id="cp-coin">
+                  <div class="cp-coin__inner" id="cp-coin-inner">
+                    <div class="cp-coin__face cp-coin__face--front">
+                      <span class="cp-coin__word">Flip</span>
+                      <span class="cp-coin__sub">the coin</span>
+                    </div>
+                    <div class="cp-coin__face cp-coin__face--back" id="cp-coin-back">
+                      <span class="cp-coin__word" id="cp-back-word">?</span>
+                      <span class="cp-coin__sub" id="cp-back-sub"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button class="cp-btn cp-btn--primary" id="cp-flip-btn" type="button">
+                Flip the Coin 🪙
+              </button>
+            </div>
+
+            <!-- STATE: heads result -->
+            <div class="cp-state cp-state--hidden" id="cp-state-heads">
+              <div class="cp-result-badge cp-result-badge--heads">🟡 Heads!</div>
+              <p class="cp-result-msg">Tell the truth. What is your real answer?</p>
+              <div class="cp-answer-row">
+                <button class="cp-answer-btn cp-answer-btn--yes" id="cp-heads-yes" type="button">👍 Yes</button>
+                <button class="cp-answer-btn cp-answer-btn--no"  id="cp-heads-no"  type="button">👎 No</button>
+              </div>
+            </div>
+
+            <!-- STATE: tails — countdown then flip again -->
+            <div class="cp-state cp-state--hidden" id="cp-state-tails">
+              <div class="cp-result-badge cp-result-badge--tails">🔵 Tails!</div>
+              <p class="cp-result-msg">You must flip again in…</p>
+              <div class="cp-countdown" id="cp-countdown">
+                <svg class="cp-countdown__svg" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle class="cp-countdown__track" cx="32" cy="32" r="26"/>
+                  <circle class="cp-countdown__fill" cx="32" cy="32" r="26" id="cp-countdown-ring"/>
+                </svg>
+                <span class="cp-countdown__num" id="cp-countdown-num">2</span>
+              </div>
+              <p class="cp-result-sub">Get ready to flip again…</p>
+            </div>
+
+            <!-- STATE: second flip ready -->
+            <div class="cp-state cp-state--hidden" id="cp-state-reflip">
+              <div class="cp-result-badge cp-result-badge--tails">🔄 Flip Again!</div>
+              <p class="cp-result-msg">This time answer <strong>randomly</strong> — don&rsquo;t think about the truth.</p>
+              <div class="cp-coin-wrap">
+                <div class="cp-coin" id="cp-coin-2">
+                  <div class="cp-coin__inner" id="cp-coin-inner-2">
+                    <div class="cp-coin__face cp-coin__face--front">
+                      <span class="cp-coin__word">Flip</span>
+                      <span class="cp-coin__sub">again</span>
+                    </div>
+                    <div class="cp-coin__face cp-coin__face--back" id="cp-coin-back-2">
+                      <span class="cp-coin__word" id="cp-back-word-2">?</span>
+                      <span class="cp-coin__sub" id="cp-back-sub-2"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button class="cp-btn cp-btn--primary" id="cp-reflip-btn" type="button">
+                Flip Again 🪙
+              </button>
+            </div>
+
+            <!-- STATE: random answer (after second flip) -->
+            <div class="cp-state cp-state--hidden" id="cp-state-random">
+              <div class="cp-result-badge cp-result-badge--random" id="cp-random-badge">🎲 Answer randomly!</div>
+              <p class="cp-result-msg">Pick <strong>Yes or No randomly</strong> — don&rsquo;t think about the truth!</p>
+              <div class="cp-answer-row">
+                <button class="cp-answer-btn cp-answer-btn--yes" id="cp-random-yes" type="button">👍 Yes</button>
+                <button class="cp-answer-btn cp-answer-btn--no"  id="cp-random-no"  type="button">👎 No</button>
+              </div>
+            </div>
+
+            <!-- STATE: submitted -->
+            <div class="cp-state cp-state--hidden" id="cp-state-done">
+              <div class="cp-done__icon">🔒</div>
+              <p class="cp-done__msg" id="cp-done-msg"></p>
+              <p class="cp-done__sub">Your real answer is protected. The collector only sees your public report.</p>
+              <div class="cp-done__stats">
+                <div class="cp-done__stat">
+                  <span>Your public answer</span>
+                  <strong id="cp-stat-answer">—</strong>
+                </div>
+                <div class="cp-done__stat">
+                  <span>How it was decided</span>
+                  <strong id="cp-stat-method">—</strong>
+                </div>
+                <div class="cp-done__stat">
+                  <span>Session tally</span>
+                  <strong id="cp-stat-tally">—</strong>
+                </div>
+              </div>
+              <button class="cp-btn cp-btn--ghost" id="cp-retry-btn" type="button">🔄 Try again</button>
+            </div>
+
+          </div><!-- /.coin-panel -->
+
+          <div class="viz-stage" id="viz-stage">
+            <canvas id="particle-canvas"></canvas>
+            <svg
+              aria-hidden="true"
+              id="viz-overlay"
+              preserveAspectRatio="xMidYMid meet"
+            ></svg>
+          </div>
+
+          <!-- Epsilon viz panel (Chapters 6 & 7) -->
+          <div class="eps-panel is-hidden" id="eps-panel">
+
+            <!-- Chapter 6: True dataset (static) -->
+            <div class="eps-state" id="eps-state-setup">
+              <div class="eps-panel__header">
+                <span class="eps-panel__badge">🐹 True Dataset &mdash; 1 Million Votes</span>
+                <span class="eps-panel__meta">Before any noise &middot; Exact counts</span>
+              </div>
+              <div class="eps-panel__question">
+                &ldquo;Which name do you vote for the class gerbil?&rdquo;
+              </div>
+              <div class="eps-true-bars" id="eps-true-bars">
+                <!-- rendered by JS -->
+              </div>
+              <p class="eps-panel__note">
+                This is what the health department (or school) actually stores. Publishing these
+                exact numbers would let anyone narrow down individuals. That&rsquo;s the problem &epsilon; solves.
+              </p>
+            </div>
+
+            <!-- Chapter 7: Live noisy dataset -->
+            <div class="eps-state eps-state--hidden" id="eps-state-live">
+              <div class="eps-panel__header">
+                <span class="eps-panel__badge">🔊 Published (Noisy) Dataset</span>
+                <span class="eps-panel__meta" id="eps-live-meta">&epsilon; = 1.00 &middot; Laplace noise applied</span>
+              </div>
+
+              <!-- Epsilon slider -->
+              <div class="eps-slider-group">
+                <label class="eps-slider-label" for="eps-slider">
+                  Privacy knob &mdash; Epsilon (&epsilon;)
+                </label>
+                <div class="eps-slider-row">
+                  <span class="eps-slider-edge">0.1<br><small>Max privacy</small></span>
+                  <input class="eps-slider" id="eps-slider" type="range" min="0.1" max="5.0" step="0.05" value="1.0" aria-label="Epsilon value">
+                  <span class="eps-slider-edge eps-slider-edge--right">5.0<br><small>Max accuracy</small></span>
+                </div>
+                <div class="eps-slider-readout">
+                  <span class="eps-readout-val">&epsilon; = <strong id="eps-val-display">1.00</strong></span>
+                  <span class="eps-readout-desc" id="eps-desc">Moderate privacy &mdash; counts shift noticeably</span>
+                </div>
+              </div>
+
+              <!-- Dual chart: pie + bar -->
+              <div class="eps-charts-grid">
+                <div class="eps-chart-card">
+                  <p class="eps-chart-title">Privacy exposure</p>
+                  <div class="eps-pie-wrap">
+                    <canvas id="eps-pie-canvas" width="160" height="160" aria-label="Privacy exposure pie chart"></canvas>
+                    <div class="eps-pie-legend">
+                      <span class="eps-pie-legend__item eps-pie-legend__item--safe">Safe</span>
+                      <span class="eps-pie-legend__item eps-pie-legend__item--leak">Leak risk</span>
+                    </div>
+                  </div>
+                  <p class="eps-pie-label" id="eps-pie-label">11.8% leak probability</p>
+                </div>
+                <div class="eps-chart-card eps-chart-card--bar">
+                  <p class="eps-chart-title">Noisy vote counts vs true counts</p>
+                  <canvas id="eps-bar-canvas" width="320" height="180" aria-label="Noisy vs true vote counts bar chart"></canvas>
+                  <p class="eps-bar-note">Blue = true count &middot; Red = noisy published count &middot; Error bars = noise range</p>
+                </div>
+              </div>
+
+              <p class="eps-panel__note" id="eps-bottom-note">
+                At &epsilon; = 1.00, the counts shift by roughly &plusmn;3&ndash;4 people per million. Privacy is protected; the crowd pattern is still clear.
+              </p>
+            </div>
+
+          </div><!-- /.eps-panel -->
+
+          <!-- DB results panel (Chapter 5) -->
+          <div class="db-results-panel is-hidden" id="db-results-panel" aria-label="Aggregate survey results">
+            <div class="db-results-panel__header">
+              <span class="db-results-panel__badge">📊 Aggregate Results</span>
+              <span class="db-results-panel__meta">n = 847 participants &middot; p = 0.65 &middot; Randomized Response</span>
+            </div>
+            <div class="db-results-panel__question">
+              &ldquo;Did you vote for the name <strong>Carl</strong>?&rdquo;
+            </div>
+            <div class="db-results-panel__bars">
+              <div class="db-bar-row">
+                <span class="db-bar-row__label">Public YES</span>
+                <div class="db-bar-row__track">
+                  <div class="db-bar-row__fill db-bar-row__fill--yes" style="width:0%" data-target="38"></div>
+                </div>
+                <span class="db-bar-row__count" id="db-public-yes">0</span>
+              </div>
+              <div class="db-bar-row">
+                <span class="db-bar-row__label">Public NO</span>
+                <div class="db-bar-row__track">
+                  <div class="db-bar-row__fill db-bar-row__fill--no" style="width:0%" data-target="62"></div>
+                </div>
+                <span class="db-bar-row__count" id="db-public-no">0</span>
+              </div>
+            </div>
+            <div class="db-results-panel__estimate">
+              <div class="db-estimate-card">
+                <span class="db-estimate-card__label">Raw public YES</span>
+                <strong class="db-estimate-card__value" id="db-raw-yes">—</strong>
+              </div>
+              <div class="db-estimate-card db-estimate-card--highlight">
+                <span class="db-estimate-card__label">Estimated true YES rate</span>
+                <strong class="db-estimate-card__value" id="db-estimated-true">—</strong>
+                <span class="db-estimate-card__formula">θ = (r − 0.5×(1−p)) / p</span>
+              </div>
+              <div class="db-estimate-card">
+                <span class="db-estimate-card__label">Privacy budget used</span>
+                <strong class="db-estimate-card__value" id="db-privacy-budget">ε ≈ 1.1</strong>
+              </div>
+              <div class="db-estimate-card">
+                <span class="db-estimate-card__label">Participants</span>
+                <strong class="db-estimate-card__value">847</strong>
+              </div>
+            </div>
+            <p class="db-results-panel__footnote">
+              No individual answer was exposed. The true rate is <em>estimated</em> from the noisy public answers using the correction formula above.
+            </p>
+          </div>
+
+          <section class="viz-footer" aria-label="Live simulation results">
+            <div class="stat-card" id="stat-card-yes">
+              <span>Public YES</span>
+              <strong id="public-yes-count">0</strong>
+            </div>
+            <div class="stat-card" id="stat-card-no">
+              <span>Public NO</span>
+              <strong id="public-no-count">0</strong>
+            </div>
+            <div class="stat-card" id="stat-card-true-rate">
+              <span>True YES rate</span>
+              <strong id="true-yes-rate-display">30%</strong>
+            </div>
+            <div class="stat-card stat-card--wide">
+              <span>Status</span>
+              <strong id="viz-status">Ready to scroll</strong>
+            </div>
+          </section>
+        </div>
+      </aside>
+    </main>
+
+    <section class="references" aria-labelledby="references-title">
+      <div class="references__inner">
+        <p class="hero__eyebrow">Sources</p>
+        <h2 id="references-title">References behind the story</h2>
+        <ol class="references__list">
+          <li id="ref-dp-def">
+            OpenDP introduction and overview:
+            <a href="https://registry.opendp.org/intro-to-dp/"
+              >Intro to DP, including the Randomized Response Surveys lesson</a
+            >,
+            Differential Privacy definition:
+            <a href="https://opendp.org/what-is-differential-privacy/"
+              >OpenDP overview</a
+            >
+            and
+            <a href="https://dwork.seas.harvard.edu/publications/differential-privacy"
+              >Cynthia Dwork publication page</a
+            >.
+          </li>
+          <li id="ref-rappor">
+            Google RAPPOR overview:
+            <a
+              href="https://research.google/pubs/rappor-randomized-aggregatable-privacy-preserving-ordinal-response/"
+              >RAPPOR landing page</a
+            >.
+          </li>
+          <li id="ref-apple-dp">
+            Apple:
+            <a href="https://www.apple.com/privacy/docs/Differential_Privacy_Overview.pdf"
+              >Differential Privacy Overview</a
+            >.
+          </li>
+          <li id="ref-apple-ml">
+            Apple Machine Learning Research:
+            <a href="https://machinelearning.apple.com/research/learning-with-privacy-at-scale"
+              >Learning with Privacy at Scale</a
+            >.
+          </li>
+          <li id="ref-privacygo">
+            TikTok PrivacyGo:
+            <a href="https://github.com/tiktok-privacy-innovation/PrivacyGo"
+              >GitHub repository</a
+            >
+            and
+            <a href="https://developers.tiktok.com/blog/privacy-go"
+              >developer blog overview</a
+            >.
+          </li>
+          <li id="ref-privacygo-paper">
+            PrivacyGo preprint:
+            <a href="https://arxiv.org/abs/2506.20981">arXiv paper</a>.
+          </li>
+          <li id="ref-warner">
+            Warner, S. L. (1965). “Randomized response: a survey technique for
+            eliminating evasive answer bias.”
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="controls-hud" data-open="false">
+      <button
+        class="controls-hud__toggle"
+        id="controls-hud-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="controls-hud-panel"
+        aria-label="Show keyboard controls"
+      >
+        i
+      </button>
+      <aside class="controls-hud__panel" id="controls-hud-panel" hidden>
+        <p class="controls-hud__title">Controls</p>
+        <div class="controls-hud__row">
+          <span>Next beat</span>
+          <span class="controls-hud__keys">
+            <kbd>j</kbd>
+            <kbd>l</kbd>
+            <kbd>&darr;</kbd>
+            <kbd>&rarr;</kbd>
+          </span>
+        </div>
+        <div class="controls-hud__row">
+          <span>Previous beat</span>
+          <span class="controls-hud__keys">
+            <kbd>h</kbd>
+            <kbd>k</kbd>
+            <kbd>&uarr;</kbd>
+            <kbd>&larr;</kbd>
+          </span>
+        </div>
+        <div class="controls-hud__row">
+          <span>Toggle key</span>
+          <span class="controls-hud__keys">
+            <kbd>?</kbd>
+            <kbd>/</kbd>
+          </span>
+        </div>
+      </aside>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+    <script src="https://unpkg.com/scrollama"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
